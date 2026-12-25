@@ -1,5 +1,5 @@
 <?php include'header.php'; ?>
-<?php include'sess.php'; ?>
+<?php include'session.php'; ?>
 <div class="container">
     <div class="row">
         <div class="col-md-3"></div>

@@ -1,6 +1,6 @@
 <?php include'header.php'; ?>
-<?php include'sess.php'; ?>
-<?php include'fn.php' ?>
+<?php include'session.php'; ?>
+<?php include'functions.php' ?>
 <?php
 if ($_GET['did']!="") {
 	del("regis","sno",$_GET['did']);
@@ -20,7 +20,7 @@ $next=$_REQUEST['page']+1;
 $pre=$_REQUEST['page']-1;
 $start=$_REQUEST['page']*$limit;
 ?>
-<?php include'find.php' ?>
+<?php include'search.php' ?>
 <?php echo $src ?>
 <div class="view">
 	<table class="table jumbotron">

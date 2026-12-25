@@ -1,6 +1,6 @@
 <?php include'header.php'; ?>
-<?php include'sess.php'; ?>
-<?php include'fn.php' ?>
+<?php include'session.php'; ?>
+<?php include'functions.php' ?>
 <?php
 $start=0;
 $limit=5;
@@ -21,7 +21,7 @@ for ($i=0; $i < $tot; $i++) {
 	del("subcat","sno",$do);
 }
 ?>
-<?php include 'find.php' ?>
+<?php include 'search.php' ?>
 <div class="view">
 	<table class="table">
 		<form method="post">
@@ -30,9 +30,9 @@ for ($i=0; $i < $tot; $i++) {
 			</center>
 			<tr class="bg-dark">
 				<td class="text-white"><input class="btn-primary form-control" type="Submit" value="Delete" name="" id=""></td>
-				<td class="text-white"> <center>Subcat ID</center> </td>
-				<td class="text-white"> <center>Catagory</center> </td>
-				<td class="text-white"> <center>Subcatagory</center> </td>
+				<td class="text-white"> <center>Subcategory ID</center> </td>
+				<td class="text-white"> <center>Category</center> </td>
+				<td class="text-white"> <center>Subcategory</center> </td>
 				<td class="text-white"> <center>Image</center> </td>
 				<td class="text-white"> <center>Status</center> </td>
 				<td class="text-white"> <center>Delete</center> </td>
@@ -53,8 +53,8 @@ for ($i=0; $i < $tot; $i++) {
 					<td> <center><?php echo $fetch['name']; ?></center> </td>
 					<td> <center><img class="img-thumbnail" src="../images/sub cat/<?php echo $fetch['image']; ?>" width="200" height="200" alt=""></center> </td>
 					<td> <center><?php echo $fetch['status']; ?></center> </td>
-					<td> <center><a class="form-control btn-primary" href="addsub.php?did=<?php echo $fetch['sno']; ?>" ">Edit</a></center> </td>
-					<td> <center><a class="form-control btn-danger" href="viewsub.php?did=<?php echo $fetch['sno']; ?>" ">Delete</a></center> </td>
+					<td> <center><a class="form-control btn-primary" href="addsubcategory.php?did=<?php echo $fetch['sno']; ?>" ">Edit</a></center> </td>
+					<td> <center><a class="form-control btn-danger" href="viewsubcategory.php?did=<?php echo $fetch['sno']; ?>" ">Delete</a></center> </td>
 				<?php } ?>
 			</tr>
 		</form>
@@ -62,8 +62,8 @@ for ($i=0; $i < $tot; $i++) {
 	<center>
 		<table align="center" border="1" cellpadding="10px" cellspacing="0">
 			<tr>
-				<td><a href="viewsub.php?page=0">First</a></td>
-				<td><a href="viewsub.php?page=<?php echo $pre; ?>">Pre</a></td>
+				<td><a href="viewsubcategory.php?page=0">First</a></td>
+				<td><a href="viewsubcategory.php?page=<?php echo $pre; ?>">Pre</a></td>
 				<td>
 					<?php  $sel1 = "select count(*) as cou from subcat ";
 					$exe1=mysql_query("$sel1");
@@ -73,11 +73,11 @@ for ($i=0; $i < $tot; $i++) {
 					$pages=ceil($fetch1['cou']/$limit);
 					for ($i=1; $i <=$pages ; $i++) {
 						?>
-						<a class="navbar-brand" href="viewsub.php?page=<?php echo $i-1; ?>"><?php echo $i; ?></a>
+						<a class="navbar-brand" href="viewsubcategory.php?page=<?php echo $i-1; ?>"><?php echo $i; ?></a>
 					<?php }?>
 				</td>
-				<td><a href="viewsub.php?page=<?php echo $next; ?>"> Next </a></td>
-				<td><a href="viewsub.php?page=<?php echo $pages-1; ?>"> Last</a></td>
+				<td><a href="viewsubcategory.php?page=<?php echo $next; ?>"> Next </a></td>
+				<td><a href="viewsubcategory.php?page=<?php echo $pages-1; ?>"> Last</a></td>
 			</tr>
 		</table>
 	</center>

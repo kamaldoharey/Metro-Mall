@@ -8,11 +8,11 @@
 		while ($fetchfo=mysql_fetch_array($exe)) {
 			?>
 			<a
-			onMouseMove="divchang(<?php echo $s1 ?>)" onMouseOut="hidediv(<?php echo $s1 ?>)"
+			onMouseMove="highlightName(<?php echo $s1 ?>)" onMouseOut="unhighlightName(<?php echo $s1 ?>)"
 			class="ho5"
 			id="tab-<?php echo $s1 ?>"
 			href="buy.php?buy1=<?php echo $fetchfo['sno'] ?>">
-			<img  src="image/product/<?php echo $fetchfo['i1'] ?> " alt="error" width="150" height="150">
+			<img  src="images/product/<?php echo $fetchfo['i1'] ?> " alt="error" width="150" height="150">
 		</a>
 		<?php $s1++; } ?>
 		
@@ -25,7 +25,7 @@
 		while ($fetchfo=mysql_fetch_array($exe)) {
 			?>
 			<a id="evof<?php echo $s2 ?>" style="margin-top: 5px;"
-				onMouseMove="divzoom(<?php echo $s2 ?>)" onMouseOut="zoomless(<?php echo $s2 ?>)"
+				onMouseMove="dimImage(<?php echo $s2 ?>)" onMouseOut="undimImage(<?php echo $s2 ?>)"
 				class="btn-white form-control" href="buy.php?buy1=<?php echo $fetchfo['sno'] ?>"> <?php echo $fetchfo['name'] ?></a>
 				<?php $s2++; } ?>
 			</div>

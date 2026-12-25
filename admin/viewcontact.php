@@ -1,11 +1,11 @@
 <?php include'header.php'; ?>
-<?php include'sess.php'; ?>
+<?php include'session.php'; ?>
 <?php
 if ($_GET['did']!="") {
 	del("contact","sno",$_GET['did']);
 }
 ?>
-<?php include 'find.php' ?>
+<?php include 'search.php' ?>
 <div class="view">
 	<table class="table">
 		<center>
@@ -36,7 +36,7 @@ if ($_GET['did']!="") {
 				<td> <center> <?php echo $fetch['status']; ?> </center> </td>
 				<td> <center> <?php echo $fetch['pno']; ?> </center> </td>
 				<td> <center> <?php echo $fetch['eid']; ?> </center> </td>
-				<td> <center><a class="form-control btn-primary" href="Addcontact.php?did=<?php echo $fetch['sno']; ?>">Edit</a></center> </td>
+				<td> <center><a class="form-control btn-primary" href="addcontact.php?did=<?php echo $fetch['sno']; ?>">Edit</a></center> </td>
 				<td> <center><a class="form-control btn-danger" href="addcontact.php?did=<?php echo $fetch['sno']; ?>">Delete</a></center> </td>
 			</tr>
 			<?php

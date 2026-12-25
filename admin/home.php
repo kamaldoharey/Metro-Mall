@@ -1,5 +1,5 @@
 <?php include'header.php'; ?>
-<?php include'sess.php'; ?>
+<?php include'session.php'; ?>
 <center>
     <h1>HOME</h1>
 </center>

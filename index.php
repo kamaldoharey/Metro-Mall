@@ -22,8 +22,8 @@
                 </marquee>
                 <h4 class="text-success ">Welcome To Metro Mall</h4>
                 <p>Metro Mall is a shopping mall in Jaipur. It is the Rajasthan's largest shopping mall based on total area and fourth largest by gross leasable area. Located in Jaipur, it includes 1,200 shops. Access to the mall is provided via M.I. Road, rebuilt as a double-decker road in April 2015. Twice delayed, Metro Mall opened on 8 May 2015, with about 355 retailers, marking the Rajasthan's largest-ever mall opening in retail history. However it is not the largest in gross leasable space.</p>
-                <b id=uuu3 onclick="uuu1()" style="position: absolute; right: 3em;" >Read More</b>
-                <div id="uuu2" style="display: none;">
+                <b id="read-more" onclick="showMore()" style="position: absolute; right: 3em;" >Read More</b>
+                <div id="more-text" style="display: none;">
                     <h5>Statistics</h5>
                     <p>Metro Mall recorded 11,000 tickets sold for the Jaipur Aquarium and Discovery Centre in the first five days, following its opening. The Dubai Mall hosted over 37 million visitors in 2009,and attracts more than 750,000 visitors every week. while in 2010 it hosted 47 million, and saw footfall increase by around 27 percent over 2009, despite the economic crisis.</p>
                     <h5>Description</h5>

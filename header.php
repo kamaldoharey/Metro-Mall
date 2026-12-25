@@ -11,7 +11,7 @@ session_start();
     <title>Metro Mall</title>
     <link rel="stylesheet" href="css/bootstrap.css">
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/on1.js"></script>
+    <script src="js/hover.js"></script>
 </head>
 <body>
     <header class="container-fluid bg-success" id="header">
@@ -27,9 +27,9 @@ session_start();
                             <li><a class="navbar-brand text-dark" href="about.php">About Us</a></li>
                             <li><a class="navbar-brand text-dark pubg" href="product.php">Products</a>
                                 <div id="ddmenu">
-                                    <a href="pbg.php?fo=Man">Man</a> <br>
-                                    <a href="pbg.php?fo=Woman">Woman</a> <br>
-                                    <a href="pbg.php?fo=Kids">Kids</a> <br>
+                                    <a href="products_by_group.php?fo=Man">Man</a> <br>
+                                    <a href="products_by_group.php?fo=Woman">Woman</a> <br>
+                                    <a href="products_by_group.php?fo=Kids">Kids</a> <br>
                                 </div>
                             </li>
                             <li><a class="navbar-brand text-dark" href="service.php">Services</a></li>
@@ -67,7 +67,7 @@ session_start();
                                         <input class="form-control" required name="UP" placeholder="Password" type="password">
                                     </tr>
                                     <tr>
-                                        <td><a class="form-control btn-primary" href="reg.php">Registrantion</a>
+                                        <td><a class="form-control btn-primary" href="register.php">Registration</a>
                                             <input class="form-control btn-primary" type="submit" name="login" value="Login" >
                                         </td>
                                     </tr>

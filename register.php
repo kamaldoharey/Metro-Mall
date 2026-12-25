@@ -4,7 +4,7 @@ error_reporting(0);
 	// file upload code start here
 $name = $_FILES['photo']['name'];
 $tmp_name = $_FILES['photo']['tmp_name'];
-$path = "imageupload/user/".$name;
+$path = "images/user/".$name;
 move_uploaded_file($tmp_name, $path);
 	// file upload code end here
 if($_POST['submit']=="Submit")
@@ -63,7 +63,7 @@ if($_POST['submit']=="Submit")
 					<td><input required class="input-group date" required  type="date" class="form-control" name="bod"  ></td>
 				</tr>
 				<tr>
-					<td>Addres</td>
+					<td>Address</td>
 					<td><textarea required placeholder="Address" class="form-control" name="address"  cols="30" rows="10" required></textarea></td>
 				</tr>
 				<tr>
@@ -92,7 +92,7 @@ if($_POST['submit']=="Submit")
 				</tr>
 				<tr>
 					<td>Enter Password</td>
-					<td><input required placeholder="Paasword" type="password" required class="form-control" name="password" ></td>
+					<td><input required placeholder="Password" type="password" required class="form-control" name="password" ></td>
 				</tr>
 				<tr>
 					<td colspan="2">

@@ -1,5 +1,5 @@
     <?php include'header.php'; ?>
-    <?php include'sess.php'; ?>
+    <?php include'session.php'; ?>
     <div class="container">
         <div class="row">
             <div class="col-md-3"></div>
@@ -54,7 +54,7 @@
                         <tr>
                             <?php if ($_GET['did']!="") {
                                 ?>
-                                <img class="img-thumbnail" src="imageupload/<?php echo $fetch['image']; ?>" alt="">
+                                <img class="img-thumbnail" src="../images/offer/<?php echo $fetch['image']; ?>" alt="">
                             <?php }  ?>
                         </tr>
                         <tr>

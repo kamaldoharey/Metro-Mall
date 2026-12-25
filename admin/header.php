@@ -25,10 +25,10 @@ mysql_connect("localhost","root","");
 			<b><a class="nav-pills" href="home.php">Home</a></b> &nbsp&nbsp&nbsp&nbsp
 			<b><a class="nav-pills" href="addoffer.php">Add Offer</a></b> &nbsp&nbsp&nbsp&nbsp
 			<b><a class="nav-pills" href="viewoffer.php">View Offer</a></b> &nbsp&nbsp&nbsp&nbsp
-			<b><a class="nav-pills" href="addcatagory.php">Add Catagory</a></b> &nbsp&nbsp&nbsp&nbsp
-			<b><a class="nav-pills" href="viewcatagory.php">View Catagory</a></b> &nbsp&nbsp&nbsp&nbsp
-			<b><a class="nav-pills" href="addsub.php">Add Sub Catagory</a></b> &nbsp&nbsp&nbsp&nbsp
-			<b><a class="nav-pills" href="viewsub.php">View Sub Catagory</a></b> &nbsp&nbsp&nbsp&nbsp
+			<b><a class="nav-pills" href="addcategory.php">Add Category</a></b> &nbsp&nbsp&nbsp&nbsp
+			<b><a class="nav-pills" href="viewcategory.php">View Category</a></b> &nbsp&nbsp&nbsp&nbsp
+			<b><a class="nav-pills" href="addsubcategory.php">Add Sub Category</a></b> &nbsp&nbsp&nbsp&nbsp
+			<b><a class="nav-pills" href="viewsubcategory.php">View Sub Category</a></b> &nbsp&nbsp&nbsp&nbsp
 			<b><a class="nav-pills" href="addproduct.php">Add Product</a></b> &nbsp&nbsp&nbsp&nbsp
 			<b><a class="nav-pills" href="viewproduct.php">View Product</a></b> &nbsp&nbsp&nbsp&nbsp
 			<b><a class="nav-pills" href="addservices.php">Add Service</a></b> &nbsp&nbsp&nbsp&nbsp
@@ -38,6 +38,6 @@ mysql_connect("localhost","root","");
 			<b><a class="nav-pills" href="users.php">Users</a></b> &nbsp&nbsp&nbsp&nbsp
 			<b><a class="nav-pills" href="orders.php">Orders</a></b> &nbsp&nbsp&nbsp&nbsp
 			<b><a class="nav-pills" href="enquiry.php">Enquiry</a></b> &nbsp&nbsp&nbsp&nbsp
-			<b><a class="nav-pills" href="changepassword.php">Changepassword</a></b> &nbsp&nbsp&nbsp&nbsp
+			<b><a class="nav-pills" href="changepassword.php">Change Password</a></b> &nbsp&nbsp&nbsp&nbsp
 			<b><a class="nav-pills" href="logout.php">Logout</a></b> &nbsp&nbsp&nbsp&nbsp
 		</div>

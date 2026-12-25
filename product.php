@@ -1,15 +1,15 @@
 <?php include'header.php' ?>
 <div class="row prodpage" >
 	<div class="col-md-9 ho56">
-		<h1>Catagery</h1>
+		<h1>Category</h1>
 		<?php
 		$s1=1;
 		$selp = "select * from cat";
 		$exe = mysql_query($selp);
 		while ($fetchp=mysql_fetch_array($exe)) {
 			?>
-			<a href="subcatagery.php?catname=<?php echo $fetchp['name'];?>"
-				onMouseMove="divchang(<?php echo $s1 ?>)" onMouseOut="hidediv(<?php echo $s1 ?>)"
+			<a href="subcategory.php?catname=<?php echo $fetchp['name'];?>"
+				onMouseMove="highlightName(<?php echo $s1 ?>)" onMouseOut="unhighlightName(<?php echo $s1 ?>)"
 				>
 				<img 
 				class="ho5"
@@ -28,8 +28,8 @@
 				?>
 				<a id="evof<?php echo $s2 ?>" style="margin-top: 5px;" 
 					class="btn-white form-control" 
-					onMouseMove="divzoom(<?php echo $s2 ?>)" onMouseOut="zoomless(<?php echo $s2 ?>)"
-					href="subcatagery.php?catname=<?php echo $fetchp['name'];?>"  > 
+					onMouseMove="dimImage(<?php echo $s2 ?>)" onMouseOut="undimImage(<?php echo $s2 ?>)"
+					href="subcategory.php?catname=<?php echo $fetchp['name'];?>"  > 
 					<?php echo $fetchp['name'] ?>
 				</a>
 				<?php $s2++; } ?>

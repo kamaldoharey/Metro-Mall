@@ -1,6 +1,6 @@
 <?php include'header.php'; ?>
-<?php include'sess.php'; ?>
-<?php include'fn.php'; ?>
+<?php include'session.php'; ?>
+<?php include'functions.php'; ?>
 <?php
 $start=0;
 $limit=5;
@@ -31,8 +31,8 @@ for ($i=0; $i < $tot; $i++) {
 				<td class="text-white" > <center><input class="btn-primary form-control" type="submit" value="Delete" name="a[]" ></center> </td>
 				<td class="text-white" > <center>Sr</center> </td>
 				<td class="text-white" > <center>Product</center> </td>
-				<td class="text-white" > <center>Catagory</center> </td>
-				<td class="text-white" > <center>Subcatagory</center> </td>
+				<td class="text-white" > <center>Category</center> </td>
+				<td class="text-white" > <center>Subcategory</center> </td>
 				<td class="text-white" > <center>Code</center> </td>
 				<td class="text-white" > <center>For</center> </td>
 				<td class="text-white" > <center>Mrp</center> </td>
@@ -89,7 +89,7 @@ for ($i=0; $i < $tot; $i++) {
 					$pages=ceil($fetch1['cou']/$limit);
 					for ($i=1; $i <=$pages ; $i++) {
 						?>
-						<a class="navbar-brand" href="vireproduct.php?page=<?php echo $i-1; ?>"><?php echo $i; ?></a>
+						<a class="navbar-brand" href="viewproduct.php?page=<?php echo $i-1; ?>"><?php echo $i; ?></a>
 					<?php }?>
 				</td>
 				<td><a href="viewproduct.php?page=<?php echo $next; ?>"> Next </a></td>

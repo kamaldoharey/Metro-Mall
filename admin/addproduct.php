@@ -1,5 +1,5 @@
 <?php include'header.php'; ?>
-<?php include'sess.php'; ?>
+<?php include'session.php'; ?>
 
 <?php 
 
@@ -87,7 +87,7 @@ if ($_POST['submit']=="Submit")
                         <td><input class="form-control" type="text" name="name"  placeholder="Product Name"></td>
                     </tr>
                     <tr>
-                        <td>Catagory </td>
+                        <td>Category </td>
                         <td>
                             <select class="form-control" name="cat" >
                                 <?php
@@ -102,7 +102,7 @@ if ($_POST['submit']=="Submit")
                         </td>
                     </tr>
                     <tr>
-                        <td>Sub-catagory </td>
+                        <td>Sub-category </td>
                         <td>
                             <select class="form-control" name="subcat" >
                                 <?php

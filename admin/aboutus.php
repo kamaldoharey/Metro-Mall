@@ -1,3 +1,3 @@
 <?php include'header.php'; ?>
-<?php include'sess.php'; ?>
+<?php include'session.php'; ?>
 <?php include'footer.php'; ?>

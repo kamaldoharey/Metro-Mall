@@ -1,6 +1,6 @@
 <?php include'header.php'; ?>
-<?php include'sess.php'; ?>
-<?php include'fn.php'; ?>
+<?php include'session.php'; ?>
+<?php include'functions.php'; ?>
 <?php
 $start=0;
 $limit=5;

@@ -1,6 +1,6 @@
 <?php include'header.php'; ?>
-<?php include'sess.php'; ?>
-<?php include'fn.php' ?>
+<?php include'session.php'; ?>
+<?php include'functions.php' ?>
 <?php
 $start=0;
 $limit=5;
@@ -20,7 +20,7 @@ for ($i=0; $i < $tot; $i++) {
 	del("offer","sno",$do);
 }
 ?>
-<?php include 'find.php' ?>
+<?php include 'search.php' ?>
 <div class="view">
 	<table class="table jumbotron">
 		<form method="post">

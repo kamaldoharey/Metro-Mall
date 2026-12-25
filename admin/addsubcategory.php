@@ -1,5 +1,5 @@
 <?php include'header.php'; ?>
-<?php include'sess.php'; ?>
+<?php include'session.php'; ?>
 <?php
 $sel_sub_cat = "select * from subcat where sno='".$_GET['did']."' ";
 $exe_sub_cat = mysql_query($sel_sub_cat);
@@ -14,7 +14,7 @@ $fetch_sub_cat = mysql_fetch_array($exe_sub_cat);
             // sub_cat_img  is for file upload
             $name = $_FILES['sub_cat_img']['name'];
             $tmp_name = $_FILES['sub_cat_img']['tmp_name'];
-            $path = "../iamges/sub cat/".$name;
+            $path = "../images/sub cat/".$name;
             move_uploaded_file($tmp_name, $path);
             // code end here
             if ($_POST['submit']=="Submit")
@@ -32,12 +32,12 @@ $fetch_sub_cat = mysql_fetch_array($exe_sub_cat);
             }
             ?>
             <center>
-                <h1>Add Sub-Catagery</h1>
+                <h1>Add Sub-Category</h1>
             </center>
             <form method="post" enctype="multipart/form-data">
                 <table class="table">
                     <tr>
-                        <td>Catagory Title </td>
+                        <td>Category Title </td>
                         <td>
                             <select class="form-control" name="obj">
                                 mysql_connect("localhost","root","");
@@ -56,15 +56,15 @@ $fetch_sub_cat = mysql_fetch_array($exe_sub_cat);
                     <tr>
                         <?php if ($_GET['did']!="") {
                             ?>
-                            <img class="img-thumbnail" src="imageupload/sub cat/<?php echo $fetch_sub_cat['imag e']; ?>" alt="">
+                            <img class="img-thumbnail" src="../images/sub cat/<?php echo $fetch_sub_cat['image']; ?>" alt="">
                         <?php }  ?>
                     </tr>
                     <tr>
-                        <td>Sub Catagory </td>
-                        <td><input class="form-control" placeholder="Sub-Catagery" type="text" value="<?php echo $fetch_sub_cat['name']?>" name="sub_cat" ></td>
+                        <td>Sub Category </td>
+                        <td><input class="form-control" placeholder="Sub-Category" type="text" value="<?php echo $fetch_sub_cat['name']?>" name="sub_cat" ></td>
                     </tr>
                     <tr>
-                        <td>Catagory Image </td>
+                        <td>Category Image </td>
                         <td><input class="form-control" type="file" name="sub_cat_img" ></td>
                     </tr>
                     <tr>

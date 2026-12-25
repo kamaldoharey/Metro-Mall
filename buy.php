@@ -46,7 +46,7 @@
                     <?php
                     if ($_POST['buy1']=="Buy")
                     {
-                        echo "Order sucessful";
+                        echo "Order successful";
                         $insbuy = "INSERT INTO oder(uid,name,price,date) VALUES('".$_SESSION["USER_ID"]."','".$fetchbuuy['name']."','".$fetchbuuy['dismrp']."','".date("Y/m/d")."')";
                         mysql_query($insbuy);
                     }

@@ -1,6 +1,6 @@
 <?php include'header.php'; ?>
-<?php include'sess.php'; ?>
-<?php include'fn.php' ?>
+<?php include'session.php'; ?>
+<?php include'functions.php' ?>
 
 <?php 
 if ($_GET['did']!="") {
@@ -27,7 +27,7 @@ for ($i=0; $i < $tot; $i++) {
 
 
 <div class="view">
-	<?php include'find.php' ?>
+	<?php include'search.php' ?>
 	<table class="table jumbotron">
 		<form method="post" >
 			<center>

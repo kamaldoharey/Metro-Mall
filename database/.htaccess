@@ -1,0 +1,2 @@
+# Stop the web server from serving the SQL files.
+Require all denied

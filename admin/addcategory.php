@@ -1,11 +1,11 @@
 <?php include'header.php'; ?>
-<?php include'sess.php'; ?>
+<?php include'session.php'; ?>
 <div class="container">
 	<div class="row">
 		<div class="col-md-3"></div>
 		<div class="col-md-6 jumbotron">
 			<center>
-				<h1>Add Catagery</h1>
+				<h1>Add Category</h1>
 			</center>
 			<table class="table">
 				<form method="post" enctype="multipart/form-data">
@@ -42,11 +42,11 @@
 					}
 					?>
 					<tr>
-						<td>Catagory Title </td>
-						<td><input class="form-control" placeholder="Catagory Title" type="text" name="co1" value="<?php echo $fetch['name'] ?>"></td>
+						<td>Category Title </td>
+						<td><input class="form-control" placeholder="Category Title" type="text" name="co1" value="<?php echo $fetch['name'] ?>"></td>
 					</tr>
 					<tr>
-						<td>Catagory Image :</td>
+						<td>Category Image :</td>
 						<td><input class="form-control" type="file" name="co2" ></td>
 					</tr>
 					<tr>
@@ -58,7 +58,7 @@
 					</tr>
 					<tr>
 						<?php if ($_GET['did']!="")  { ?>
-							<img class="img-thumbnail" src="imageupload/cat/<?php echo $fetch['image'] ?> " alt="" >
+							<img class="img-thumbnail" src="../images/cat/<?php echo $fetch['image'] ?> " alt="" >
 						<?php } ?>
 					</tr>
 					<tr>
