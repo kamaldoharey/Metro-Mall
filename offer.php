@@ -5,9 +5,8 @@
 			<h1 class="bg-success text-white">Offer</h1>
 		</div>
 		<?php
-		$seloop =  "SELECT * FROM offer WHERE sno='".$_GET['offid']."' ";
-		$exeoop = mysql_query($seloop);
-		$fetchoop=mysql_fetch_array($exeoop);
+		$exeoop = db_query("SELECT * FROM offer WHERE sno = ?", array(input($_GET, 'offid')));
+		$fetchoop=mysqli_fetch_array($exeoop);
 		?>
 		<div> <b> <?php echo $fetchoop['name']; ?> </b> </div>
 		

@@ -4,9 +4,9 @@
 		<h1>Sub-Category</h1>
 		<?php
 		$s1=1;
-		$selp = "select * from subcat where cat='".$_GET['catname']."' ";
-		$exe = mysql_query($selp);
-		while ($fetchp=mysql_fetch_array($exe)) {
+		$selp = "select * from subcat where cat = ?";
+		$exe = db_query($selp, array(input($_GET, 'catname')));
+		while ($fetchp=mysqli_fetch_array($exe)) {
 			?>
 			<a href="product_detail.php?catname=<?php echo $fetchp['name'] ?>" 
 				id="tab-<?php echo $s1 ?>"
@@ -19,9 +19,9 @@
 			<?php
 			$s2=1;
 
-			$selp = "select * from subcat where cat='".$_GET['catname']."' ";
-			$exe = mysql_query($selp);
-			while ($fetchl=mysql_fetch_array($exe)) {
+			$selp = "select * from subcat where cat = ?";
+			$exe = db_query($selp, array(input($_GET, 'catname')));
+			while ($fetchl=mysqli_fetch_array($exe)) {
 				?>
 				<a id="evof<?php echo $s2 ?>" style="margin-top: 5px;" class="btn-white form-control"
 					onMouseMove="dimImage(<?php echo $s2 ?>)" onMouseOut="undimImage(<?php echo $s2 ?>)"

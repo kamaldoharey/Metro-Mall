@@ -1,8 +1,11 @@
-<?php 
-$src="";
-if ($_POST['Find']!="")
+<?php
+// Sets a WHERE clause and its parameter for the list pages.
+$src = "";
+$src_params = array();
+if (!empty($_POST['Find']) && input($_POST, 'st1') !== '')
 {
-	$src=" where name=".$_POST['st1'] ;
+	$src = " where name like ?";
+	$src_params = array('%'.input($_POST, 'st1').'%');
 }
 ?>
 <center>

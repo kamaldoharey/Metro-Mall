@@ -5,8 +5,8 @@
 		<?php
 		$s1=1;
 		$selp = "select * from cat";
-		$exe = mysql_query($selp);
-		while ($fetchp=mysql_fetch_array($exe)) {
+		$exe = db_query($selp);
+		while ($fetchp=mysqli_fetch_array($exe)) {
 			?>
 			<a href="subcategory.php?catname=<?php echo $fetchp['name'];?>"
 				onMouseMove="highlightName(<?php echo $s1 ?>)" onMouseOut="unhighlightName(<?php echo $s1 ?>)"
@@ -23,8 +23,8 @@
 			<?php
 			$s2=1;
 			$selp = "select * from cat";
-			$exe = mysql_query($selp);
-			while ($fetchp=mysql_fetch_array($exe)) {
+			$exe = db_query($selp);
+			while ($fetchp=mysqli_fetch_array($exe)) {
 				?>
 				<a id="evof<?php echo $s2 ?>" style="margin-top: 5px;" 
 					class="btn-white form-control" 

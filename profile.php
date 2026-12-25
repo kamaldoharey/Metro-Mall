@@ -5,9 +5,9 @@
 		<center><h1>Profile</h1></center>
 		<table class="table ">
 			<?php 
-			$sel = "select * from regis where sno='".$_SESSION["USER_ID"]."' ";
-			$exe = mysql_query($sel);
-			$fetch_p = mysql_fetch_array($exe); 
+			$exe = db_query("select * from regis where sno = ?",
+				array(empty($_SESSION["USER_ID"]) ? 0 : $_SESSION["USER_ID"]));
+			$fetch_p = mysqli_fetch_array($exe); 
 			?>
 			<tr>
 				<center><img class="img-thumbnail" src="images/user/<?php echo $fetch_p['photo'] ?>" alt="Error" width="200" height="200"></center>

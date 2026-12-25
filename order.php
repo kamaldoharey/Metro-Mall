@@ -8,9 +8,9 @@
 			<td>Delete</td>
 		</tr>
 		<?php
-		$seloder = "SELECT * FROM oder";
-		$exeoder = mysql_query($seloder);
-		while ($fetchoder=mysql_fetch_array($exeoder)){
+		$exeoder = db_query("SELECT * FROM oder WHERE uid = ?",
+			array(empty($_SESSION["USER_ID"]) ? 0 : $_SESSION["USER_ID"]));
+		while ($fetchoder=mysqli_fetch_array($exeoder)){
 			?>
 			<tr>
 				<td> <?php echo $fetchoder['name']; ?> </td>

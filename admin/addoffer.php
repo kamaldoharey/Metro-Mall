@@ -1,4 +1,4 @@
-    <?php include'header.php'; ?>
+<?php include'header.php'; ?>
     <?php include'session.php'; ?>
     <div class="container">
         <div class="row">
@@ -6,32 +6,22 @@
             <div class="col-md-6 jumbotron">
                 <table class="table">
                     <?php
-                    $sel = "select * from offer where sno='".$_GET['did']."'";
-                    $exe = mysql_query($sel);
-                    $fetch=mysql_fetch_array($exe);
+                    $exe = db_query("select * from offer where sno = ?", array(input($_GET, 'did')));
+                    $fetch=mysqli_fetch_array($exe);
                 // file upload code start here
-                    $name = $_FILES['co3']['name'];
-                    $tmp_name = $_FILES['co3']['tmp_name'];
-                    $path = "../images/offer/".$name;
-                    move_uploaded_file($tmp_name, $path);
+                    $name = upload_image('co3', __DIR__.'/../images/offer');
                 // file upload code end here
                     if($_POST['submit']=="Submit")
                     {
                         if ($_GET['did']=="")
                         {
-                            $ins = "INSERT INTO offer(name, offerdec, image, status) VALUES ('".$_POST['co1']."','".$_POST['co2']."','".$name."','".$_POST['co4']."')";
-                            mysql_query($ins);
+                            db_query("INSERT INTO offer(name, offerdec, image, status) VALUES (?,?,?,?)",
+                                array(input($_POST, 'co1'), input($_POST, 'co2'), $name, input($_POST, 'co4')));
                         }
                         else
                         {
-                            $upd="
-                            UPDATE offer set
-                            name='".$_POST['co1']."',
-                            offerdec='".$_POST['co2']."',
-                            image='".name."',
-                            status='".$_POST['co4']."',
-                            where sno='".$_GET['did']."' ";
-                            mysql_query($upd);
+                            db_query("UPDATE offer SET name = ?, offerdec = ?, image = IF(? = '', image, ?), status = ? WHERE sno = ?",
+                                array(input($_POST, 'co1'), input($_POST, 'co2'), $name, $name, input($_POST, 'co4'), input($_GET, 'did')));
                         }
                     }
                     ?>

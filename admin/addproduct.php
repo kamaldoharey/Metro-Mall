@@ -1,78 +1,41 @@
 <?php include'header.php'; ?>
 <?php include'session.php'; ?>
 
-<?php 
-
-    $name1 = $_FILES['im1']['name'];
-    $tmp_name = $_FILES['im1']['tmp_name'];
-    $path = "../images/product/".$name1;
-    move_uploaded_file($tmp_name, $path);
-
-    $name2 = $_FILES['im2']['name'];
-    $tmp_name = $_FILES['im2']['tmp_name'];
-    $path = "../images/product/".$name2;
-    move_uploaded_file($tmp_name, $path);
-
-    $name3 = $_FILES['im3']['name'];
-    $tmp_name = $_FILES['im3']['tmp_name'];
-    $path = "../images/product/".$name3;
-    move_uploaded_file($tmp_name, $path);
-
-    $name4 = $_FILES['im4']['name'];
-    $tmp_name = $_FILES['im4']['tmp_name'];
-    $path = "../images/product/".$name4;
-    move_uploaded_file($tmp_name, $path);
-
+<?php
+    $dir = __DIR__.'/../images/product';
+    $name1 = upload_image('im1', $dir);
+    $name2 = upload_image('im2', $dir);
+    $name3 = upload_image('im3', $dir);
+    $name4 = upload_image('im4', $dir);
  ?>
 
 <?php 
-if ($_POST['submit']=="Submit") 
+if (input($_POST, 'submit') == "Submit")
 {
-    if ($_GET['did']=="") 
+    $text = array();
+    foreach (array('name', 'cat', 'subcat', 'code', 'for1', 'mrp', 'dmrp') as $key) {
+        $text[] = input($_POST, $key);
+    }
+    $rest = array(input($_POST, 'about'), input($_POST, 'status'), input($_POST, 'latest'));
+
+    if (input($_GET, 'did') == "")
     {
-        $ins = "INSERT INTO product(name, cat, subcat, procode, fo, mrp, dismrp, i1, i2, i3, i4, about, status, lat) VALUES (
-        '".$_POST['name']."',
-        '".$_POST['cat']."',
-        '".$_POST['subcat']."',
-        '".$_POST['code']."',
-        '".$_POST['for1']."',
-        '".$_POST['mrp']."',
-        '".$_POST['dmrp']."',
-        '".$name1."',
-        '".$name2."',
-        '".$name3."',
-        '".$name4."',
-        '".$_POST['about']."',
-        '".$_POST['status']."',
-        '".$_POST['latest']."')
-        ";
-        mysql_query($ins);
+        db_query("INSERT INTO product(name, cat, subcat, procode, fo, mrp, dismrp, i1, i2, i3, i4, about, status, lat)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            array_merge($text, array($name1, $name2, $name3, $name4), $rest));
     }
     else
     {
-        $upd = "
-        UPDATE product SET 
-        name='".$_POST['name']."',
-        cat='".$_POST['cat']."',
-        subcat='".$_POST['subcat']."',
-        procode='".$_POST['code']."',
-        fo='".$_POST['for1']."',
-        mrp='".$_POST['mrp']."',
-        dismrp='".$_POST['dmrp']."',
-        i1='".$name1."',
-        i2='".$name2."',
-        i3='".$name3."',
-        i4='".$name4."',
-        about='".$_POST['about']."',
-        status='".$_POST['status']."',
-        lat='".$_POST['latest']."'
-        WHERE sno='".$_GET['did']."'
-        ";
-        mysql_query($upd);
+        // An image column keeps its old value when no new file is chosen.
+        db_query("UPDATE product SET name=?, cat=?, subcat=?, procode=?, fo=?, mrp=?, dismrp=?,
+            i1=IF(?='', i1, ?), i2=IF(?='', i2, ?), i3=IF(?='', i3, ?), i4=IF(?='', i4, ?),
+            about=?, status=?, lat=? WHERE sno=?",
+            array_merge($text,
+                array($name1, $name1, $name2, $name2, $name3, $name3, $name4, $name4),
+                $rest, array(input($_GET, 'did'))));
     }
 }
-
- ?>
+?>
 <div class="container">
     <div class="row">
         <div class="col-md-3"></div>
@@ -92,8 +55,8 @@ if ($_POST['submit']=="Submit")
                             <select class="form-control" name="cat" >
                                 <?php
                                 $sel = "Select name from cat";
-                                $q=mysql_query($sel);
-                                while($fetch=mysql_fetch_array($q))
+                                $q=db_query($sel);
+                                while($fetch=mysqli_fetch_array($q))
                                 {
                                 ?>
                                 <option value="<?php echo $fetch['name']; ?>"><?php echo $fetch['name']; ?></option>
@@ -107,8 +70,8 @@ if ($_POST['submit']=="Submit")
                             <select class="form-control" name="subcat" >
                                 <?php
                                 $sel = "Select name from subcat";
-                                $q=mysql_query($sel);
-                                while($fetch=mysql_fetch_array($q))
+                                $q=db_query($sel);
+                                while($fetch=mysqli_fetch_array($q))
                                 {
                                 ?>
                                 <option value="<?php echo $fetch['name']; ?>"><?php echo $fetch['name']; ?></option>

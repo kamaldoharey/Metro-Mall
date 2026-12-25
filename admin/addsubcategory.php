@@ -1,9 +1,8 @@
 <?php include'header.php'; ?>
 <?php include'session.php'; ?>
 <?php
-$sel_sub_cat = "select * from subcat where sno='".$_GET['did']."' ";
-$exe_sub_cat = mysql_query($sel_sub_cat);
-$fetch_sub_cat = mysql_fetch_array($exe_sub_cat);
+$exe_sub_cat = db_query("select * from subcat where sno = ?", array(input($_GET, 'did')));
+$fetch_sub_cat = mysqli_fetch_array($exe_sub_cat);
 ?>
 <div class="container">
     <div class="row">
@@ -12,22 +11,19 @@ $fetch_sub_cat = mysql_fetch_array($exe_sub_cat);
             <?php
             // file upload code
             // sub_cat_img  is for file upload
-            $name = $_FILES['sub_cat_img']['name'];
-            $tmp_name = $_FILES['sub_cat_img']['tmp_name'];
-            $path = "../images/sub cat/".$name;
-            move_uploaded_file($tmp_name, $path);
+            $name = upload_image('sub_cat_img', __DIR__.'/../images/sub cat');
             // code end here
             if ($_POST['submit']=="Submit")
             {
                 if ($_GET['did']=="")
                 {
-                    $ins_sc = "insert into subcat(cat,name,image,status) values('".$_POST['obj']."','".$_POST['sub_cat']."','".$name."','".$_POST['subradio']."') ";
-                    mysql_query($ins_sc);
+                    db_query("insert into subcat(cat,name,image,status) values(?,?,?,?)",
+                        array(input($_POST, 'obj'), input($_POST, 'sub_cat'), $name, input($_POST, 'subradio')));
                 }
                 else
                 {
-                    $ins_upd = "UPDATE subcat SET cat='".$_POST['obj']."',name='".$_POST['sub_cat']."',image='".$name."',status='".$_POST['subradio']."' WHERE sno='".$_GET['did']."' ";
-                    mysql_query($ins_upd);
+                    db_query("UPDATE subcat SET cat = ?, name = ?, image = IF(? = '', image, ?), status = ? WHERE sno = ?",
+                        array(input($_POST, 'obj'), input($_POST, 'sub_cat'), $name, $name, input($_POST, 'subradio'), input($_GET, 'did')));
                 }
             }
             ?>
@@ -40,12 +36,10 @@ $fetch_sub_cat = mysql_fetch_array($exe_sub_cat);
                         <td>Category Title </td>
                         <td>
                             <select class="form-control" name="obj">
-                                mysql_connect("localhost","root","");
                                 <?php
-                                mysql_select_db("metro");
                                 $sel = "Select * from cat";
-                                $q=mysql_query($sel);
-                                while($fetch=mysql_fetch_array($q))
+                                $q=db_query($sel);
+                                while($fetch=mysqli_fetch_array($q))
                                 {
                                     ?>
                                     <option value="<?php echo $fetch['name']; ?>"><?php echo $fetch['name']; ?></option>

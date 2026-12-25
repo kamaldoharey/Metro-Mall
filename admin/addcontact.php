@@ -3,33 +3,19 @@
 
 <?php
 
-if ($_POST['submit']=="Submit")
+if (input($_POST, 'submit') == "Submit")
 {
 	if ($_GET['did']=="")
 	{
-		$ins = "
-		INSERT INTO contact(name, address, image, pno, eid, status) VALUES 
-		(
-		'".$_POST['loc']."',
-		'".$_POST['add1']."',
-		'".$name."',
-		'".$_POST['mobile']."',
-		'".$_POST['eid']."',
-		'".$_POST['conradio']."')
-		";
-		mysql_query($ins);
+		$name = upload_image('image', __DIR__.'/../images/contact');
+		db_query("INSERT INTO contact(name, address, image, pno, eid, status) VALUES (?,?,?,?,?,?)",
+			array(input($_POST, 'loc'), input($_POST, 'add1'), $name, input($_POST, 'mobile'), input($_POST, 'eid'), input($_POST, 'conradio')));
 	}
 	else
 	{
-		$upd = "UPDATE contact SET
-		name='".$_POST['loc']."',
-		address='".$_POST['add1']."',
-		image='".$name."',
-		pno='".$_POST['mobile']."',
-		eid='".$_POST['eid']."',
-		status='".$_POST['conradio']."'
-		WHERE sno='".$_GET['did']."' ";
-		mysql_query($upd);
+		$name = upload_image('image', __DIR__.'/../images/contact');
+		db_query("UPDATE contact SET name = ?, address = ?, image = IF(? = '', image, ?), pno = ?, eid = ?, status = ? WHERE sno = ?",
+			array(input($_POST, 'loc'), input($_POST, 'add1'), $name, $name, input($_POST, 'mobile'), input($_POST, 'eid'), input($_POST, 'conradio'), input($_GET, 'did')));
 	}
 }
 

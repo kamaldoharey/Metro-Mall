@@ -12,8 +12,8 @@
             <marquee>
                 <?php
                 $ins = "select * from offer";
-                $exe = mysql_query($ins);
-                while($fetch=mysql_fetch_array($exe))
+                $exe = db_query($ins);
+                while($fetch=mysqli_fetch_array($exe))
                 {
                     ?>
                     <a href="offer.php?offid=<?php echo $fetch['sno']; ?>">

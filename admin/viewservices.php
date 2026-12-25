@@ -4,7 +4,7 @@
 <?php 
 if ($_GET['did']!="") 
 {
-	del("offer","sno",$_GET['did']);
+	del("service","sno",$_GET['did']);
 }
 
 ?>
@@ -24,9 +24,9 @@ if ($_GET['did']!="")
 			<td class="text-white">  <center> Delete </center>  </td>
 		</tr>
 		<?php
-		$sel = "select * from service $src";
-		$q = mysql_query($sel);
-		while($fetch=mysql_fetch_array($q))
+		$sel = "select * from service";
+		$q = db_query($sel);
+		while($fetch=mysqli_fetch_array($q))
 		{
 			?>
 			<tr>
@@ -36,7 +36,7 @@ if ($_GET['did']!="")
 				<td> <center> <?php echo $fetch['decp'] ?> </center> </td>
 				<td> <center> <img  src="../images/service/<?php echo $fetch['image1'] ?>" alt="Error" width="150" height="150" class="img-thumbnail"> </center> </td>
 				<td> <center> <?php echo $fetch['status'] ?> </center> </td>
-				<td>  <center><a class="form-control btn-primary" href="">Delete</a></center>  </td>
+				<td>  <center><a class="form-control btn-primary" href="viewservices.php?did=<?php echo $fetch['sno'] ?>">Delete</a></center>  </td>
 			</tr>
 		<?php } ?>
 	</table>

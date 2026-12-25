@@ -4,8 +4,8 @@
 	<table  class="table">
 		<?php
 		$selcon="select * from contact";
-		$execon=mysql_query($selcon);
-		while ($fetchcon=mysql_fetch_array($execon)) {
+		$execon=db_query($selcon);
+		while ($fetchcon=mysqli_fetch_array($execon)) {
 			?>							
 			<tbody>
 				<tr>
@@ -39,8 +39,8 @@
 		error_reporting(0);
 		if ($_POST['submit']=="Submit")
 		{
-			$ins = "INSERT INTO enquiry(name, enquiry, phone) VALUES ('".$_POST['name']."','".$_POST['eq']."','".$_POST['phone']."') ";
-			mysql_query($ins);
+			db_query("INSERT INTO enquiry(name, enquiry, phone) VALUES (?,?,?)",
+					array(input($_POST, 'name'), input($_POST, 'eq'), input($_POST, 'phone')));
 		}
 		?>
 		<form method="post">

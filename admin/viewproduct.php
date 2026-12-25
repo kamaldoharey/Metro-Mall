@@ -4,9 +4,10 @@
 <?php
 $start=0;
 $limit=5;
-$next=$_REQUEST['page']+1;
-$pre=$_REQUEST['page']-1;
-$start=$_REQUEST['page']*$limit;
+$page = max(0, (int) input($_REQUEST, 'page'));
+$next=$page+1;
+$pre=$page-1;
+$start=$page*$limit;
 ?>
 <?php
 if ($_GET['did']!="") {
@@ -14,7 +15,7 @@ if ($_GET['did']!="") {
 }
 ?>
 <?php
-$tot = count($_POST['a']);
+$tot = (isset($_POST['a']) ? count($_POST['a']) : 0);
 for ($i=0; $i < $tot; $i++) {
 	$do = $_POST['a'][$i];
 	del("product","sno",$do);
@@ -49,8 +50,8 @@ for ($i=0; $i < $tot; $i++) {
 			</tr>
 			<?php
 			$sel = "select * from product limit $start,$limit";
-			$exe = mysql_query($sel);
-			while ($fetch=mysql_fetch_array($exe)) {
+			$exe = db_query($sel);
+			while ($fetch=mysqli_fetch_array($exe)) {
 				?>
 				<tr>
 					<td> <center> <input type="checkbox" name="a[]" value="<?php echo $fetch['sno']; ?>" id=""> </center> </td>
@@ -82,8 +83,8 @@ for ($i=0; $i < $tot; $i++) {
 				<td><a href="viewproduct.php?page=<?php echo $pre; ?>">Pre</a></td>
 				<td>
 					<?php  $sel1 = "select count(*) as cou from product ";
-					$exe1=mysql_query("$sel1");
-					$fetch1=mysql_fetch_array($exe1);
+					$exe1=db_query($sel1);
+					$fetch1=mysqli_fetch_array($exe1);
 				//print_r($fetch1);
 				// $tot=mysql_num_rows($exe1);
 					$pages=ceil($fetch1['cou']/$limit);

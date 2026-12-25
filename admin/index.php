@@ -1,23 +1,21 @@
 <?php
 error_reporting(0);
-session_start();
+require_once __DIR__.'/../db.php';
+start_secure_session();
 
-mysql_connect("localhost","root","");
-mysql_select_db("metro");
-
-if ($_POST['login']=="Submit") 
+$login_error = '';
+if (input($_POST, 'login') == "Submit")
 {
-	$sel = "select * from admin where uname='".$_POST['UN']."' and upass='".$_POST['PW']."' ";
-	$exe = mysql_query($sel);
-	$tot = mysql_num_rows($exe);
-	
-	if($tot==1)
+	$exe = db_query("select sno, upass from admin where uname = ?", array(input($_POST, 'UN')));
+	$fetch = mysqli_fetch_assoc($exe);
+	if ($fetch && check_password('admin', 'upass', $fetch, input($_POST, 'PW')))
 	{
-		$fetch=mysql_fetch_array($exe);
-		$_SESSION["ADMINID"]=$fetch["sno"];
-		echo '<script>window.location="home.php" </script>';
+		session_regenerate_id(true);
+		$_SESSION["ADMINID"] = $fetch["sno"];
+		header('Location: home.php');
+		exit;
 	}
-
+	$login_error = 'Wrong user name or password';
 }
 ?>
 
@@ -42,7 +40,7 @@ if ($_POST['login']=="Submit")
 	<center>
 		<h1>HOME</h1>
 	</center>
-	<?php echo $sel.$exe ?>
+	<center class="text-danger"><?php echo $login_error; ?></center>
 	<div class="row">
 		<div class="col-md-3"></div>
 		<div class="col-md-6">

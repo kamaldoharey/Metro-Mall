@@ -3,9 +3,9 @@
 	<div class="col-md-9">
 		<?php
 		$s1=1;
-		$selp = "select * from product where fo='".$_GET['fo']."' ";
-		$exe = mysql_query($selp);
-		while ($fetchfo=mysql_fetch_array($exe)) {
+		$selp = "select * from product where fo = ?";
+		$exe = db_query($selp, array(input($_GET, 'fo')));
+		while ($fetchfo=mysqli_fetch_array($exe)) {
 			?>
 			<a
 			onMouseMove="highlightName(<?php echo $s1 ?>)" onMouseOut="unhighlightName(<?php echo $s1 ?>)"
@@ -20,9 +20,9 @@
 	<div class="col-md-3">
 		<?php
 		$s2=1;
-		$selp = "select * from product where fo='".$_GET['fo']."'";
-		$exe = mysql_query($selp);
-		while ($fetchfo=mysql_fetch_array($exe)) {
+		$selp = "select * from product where fo = ?";
+		$exe = db_query($selp, array(input($_GET, 'fo')));
+		while ($fetchfo=mysqli_fetch_array($exe)) {
 			?>
 			<a id="evof<?php echo $s2 ?>" style="margin-top: 5px;"
 				onMouseMove="dimImage(<?php echo $s2 ?>)" onMouseOut="undimImage(<?php echo $s2 ?>)"

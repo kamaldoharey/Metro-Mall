@@ -7,7 +7,7 @@ if ($_GET['did']!="") {
 }
 ?>
 <?php
-$tot = count($_POST['a']);
+$tot = (isset($_POST['a']) ? count($_POST['a']) : 0);
 for ($i=0; $i < $tot; $i++) {
 	echo $do = $_POST['a'][$i];
 	del("regis","sno",$do);
@@ -16,9 +16,10 @@ for ($i=0; $i < $tot; $i++) {
 <?php
 $start=0;
 $limit=5;
-$next=$_REQUEST['page']+1;
-$pre=$_REQUEST['page']-1;
-$start=$_REQUEST['page']*$limit;
+$page = max(0, (int) input($_REQUEST, 'page'));
+$next=$page+1;
+$pre=$page-1;
+$start=$page*$limit;
 ?>
 <?php include'search.php' ?>
 <?php echo $src ?>
@@ -39,13 +40,12 @@ $start=$_REQUEST['page']*$limit;
 				<td class="text-white"> <center>  Phone No.  </center> </td>
 				<td class="text-white"> <center>  Email  </center> </td>
 				<td class="text-white"> <center>  Photo  </center> </td>
-				<td class="text-white"> <center>  Password  </center> </td>
 				<td class="text-white"> <center>  Delete  </center> </td>
 			</tr>
 			<?php
 			$sel = "select * from regis $src limit $start,$limit ";
-			$q=mysql_query($sel);
-			while($fetch=mysql_fetch_array($q))
+			$q=db_query($sel, $src_params);
+			while($fetch=mysqli_fetch_array($q))
 			{
 				?>
 				<tr>
@@ -59,7 +59,6 @@ $start=$_REQUEST['page']*$limit;
 					<td>  <center> <?php echo $fetch['phone'] ?> </center> </td>
 					<td>  <center> <?php echo $fetch['email'] ?> </center> </td>
 					<td>  <center> <img class="img-thumbnail" src="../images/user/<?php echo $fetch['photo'] ?>" width="200" alt="Error"> </center> </td>
-					<td>  <center> <?php echo $fetch['password'] ?> </center> </td>
 					<td>  <center> <a class="form-control btn-primary" href="">Delete</a> </td>
 					<?php } ?>
 				</tr>
@@ -72,8 +71,8 @@ $start=$_REQUEST['page']*$limit;
 					<td><a href="users.php?page=<?php echo $pre; ?>">Pre</a></td>
 					<td>
 						<?php  $sel1 = "select count(*) as cou from regis ";
-						$exe1=mysql_query("$sel1");
-						$fetch1=mysql_fetch_array($exe1);
+						$exe1=db_query($sel1);
+						$fetch1=mysqli_fetch_array($exe1);
 				//print_r($fetch1);
 				// $tot=mysql_num_rows($exe1);
 						$pages=ceil($fetch1['cou']/$limit);

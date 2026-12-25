@@ -1,8 +1,21 @@
 <?php
 error_reporting(0);
-mysql_connect("localhost","root","");
-mysql_select_db("metro");
-session_start();
+require_once __DIR__.'/db.php';
+start_secure_session();
+
+$login_error = '';
+if (input($_POST, 'login') == "Login") {
+    $rows = db_query("select sno, password from regis where name = ?", array(input($_POST, 'UN')));
+    $login_error = 'Wrong user name or password';
+    while ($row = mysqli_fetch_assoc($rows)) {
+        if (check_password('regis', 'password', $row, input($_POST, 'UP'))) {
+            session_regenerate_id(true);
+            $_SESSION["USER_ID"] = $row["sno"];
+            $login_error = '';
+            break;
+        }
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -46,18 +59,9 @@ session_start();
                     <div class="login1">
                         <table class="table">
                             <h3 class="text-white bg-success"> <b>&nbsp User Login</b> </h3>
-                            <?php
-                            if ($_POST['login']=="Login") {
-                                $sel = "select * from regis where name='".$_POST['UN']."' AND password='".$_POST['UP']."' ";
-                                $exe = mysql_query($sel);
-                                $tot = mysql_num_rows($exe);
-                                if ($tot==1)
-                                {
-                                    $fetch=mysql_fetch_array($exe);
-                                    $_SESSION["USER_ID"]=$fetch["sno"];
-                                }
-                            }
-                            ?>
+                            <?php if ($login_error != "") { ?>
+                                <p class="text-danger"><?php echo $login_error; ?></p>
+                            <?php } ?>
                             <?php if ($_SESSION["USER_ID"]=="") {    ?>
                                 <form method="post">
                                     <tr>

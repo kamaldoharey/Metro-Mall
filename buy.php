@@ -3,9 +3,8 @@
     
     <div class="col-md-12">
         <?php
-        $selbuuy = "select * from product where sno='".$_GET['buy1']."' ";
-        $exebuuy = mysql_query($selbuuy);
-        $fetchbuuy = mysql_fetch_array($exebuuy);
+        $exebuuy = db_query("select * from product where sno = ?", array(input($_GET, 'buy1')));
+        $fetchbuuy = mysqli_fetch_array($exebuuy);
         ?>
     </div>
     <table class="table">
@@ -44,11 +43,11 @@
                         <input class="form-control btn-success" type="submit" value="Buy" name="buy1" >
                     <?php } ?>
                     <?php
-                    if ($_POST['buy1']=="Buy")
+                    if (input($_POST, 'buy1') == "Buy" && !empty($_SESSION["USER_ID"]) && $fetchbuuy)
                     {
+                        db_query("INSERT INTO oder(uid,name,price,date) VALUES(?,?,?,?)",
+                            array($_SESSION["USER_ID"], $fetchbuuy['name'], $fetchbuuy['dismrp'], date("Y-m-d")));
                         echo "Order successful";
-                        $insbuy = "INSERT INTO oder(uid,name,price,date) VALUES('".$_SESSION["USER_ID"]."','".$fetchbuuy['name']."','".$fetchbuuy['dismrp']."','".date("Y/m/d")."')";
-                        mysql_query($insbuy);
                     }
                     ?>
                 </form>

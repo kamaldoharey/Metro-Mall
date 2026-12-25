@@ -1,43 +1,43 @@
 <?php include 'header.php'; ?>
 <?php
-error_reporting(0);
-	// file upload code start here
-$name = $_FILES['photo']['name'];
-$tmp_name = $_FILES['photo']['tmp_name'];
-$path = "images/user/".$name;
-move_uploaded_file($tmp_name, $path);
-	// file upload code end here
-if($_POST['submit']=="Submit")
+$message = '';
+if (input($_POST, 'submit') == "Submit")
 {
-	if ($_GET['did']=="")
+	$name = trim(input($_POST, 'name'));
+	$password = input($_POST, 'password');
+	$dob = input($_POST, 'bod');
+
+	if ($name === '' || $password === '')
 	{
-		$ins = " INSERT INTO regis(name, gender, dob, address, state, check1, phone, email, photo, password) VALUES (
-		'".$_POST['name']."',
-		'".$_POST['gender']."',
-		'".$_POST['bod']."',
-		'".$_POST['address']."',
-		'".$_POST['state']."',
-		'".$_POST['check']."',
-		'".$_POST['phone']."',
-		'".$_POST['email']."',
-		'".$name."',
-		'".$_POST['password']."') ";
-		mysql_query($ins);
+		$message = 'Name and password are required.';
+	}
+	else if (mysqli_num_rows(db_query("select sno from regis where name = ?", array($name))) > 0)
+	{
+		$message = 'That name is already registered. Please choose another.';
 	}
 	else
 	{
-		$upd = "UPDATE regis SET
-		name='".$_POST['name']."',
-		gender='".$_POST['gender']."',
-		dob='".$_POST['bod']."',
-		address='".$_POST['address']."',
-		state='".$_POST['state']."',
-		check1='".$_POST['check']."',
-		phone='".$_POST['phone']."',
-		email='".$_POST['email']."',
-		photo='".$name."',
-		password='".$_POST['password']."' WHERE sno='".$_GET['did']."' ";
-		mysql_query($upd);
+		$photo = upload_image('photo', __DIR__.'/images/user');
+		if ($photo === '')
+		{
+			$message = 'Please upload a JPG, PNG or GIF photo.';
+		}
+		else
+		{
+			db_query("INSERT INTO regis(name, gender, dob, address, state, check1, phone, email, photo, password)
+				VALUES (?,?,?,?,?,?,?,?,?,?)", array(
+				$name,
+				input($_POST, 'gender'),
+				$dob === '' ? null : $dob,
+				input($_POST, 'address'),
+				input($_POST, 'state'),
+				input($_POST, 'check'),
+				input($_POST, 'phone'),
+				input($_POST, 'email'),
+				$photo,
+				password_hash($password, PASSWORD_DEFAULT)));
+			$message = 'Registration successful. You can now log in.';
+		}
 	}
 }
 ?>
@@ -45,6 +45,7 @@ if($_POST['submit']=="Submit")
 	<div class="col-md-2"></div>
 	<div class="col-md-8 jumbotron regoo">
 		<center><h1>Registration</h1></center>
+		<center><b><?php echo $message; ?></b></center>
 		<table class="table">
 			<form method="post" enctype="multipart/form-data">
 				<tr>
